@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Monitor</title>
+<script>
+function startMonitor() {
+    fetch("/monitor/start",{method:"POST"}).then(r=>r.json()).then(d=>alert(d.msg));
+}
+function stopMonitor() {
+    fetch("/monitor/stop",{method:"POST"}).then(r=>r.json()).then(d=>alert(d.msg));
+}
+</script>
+</head>
+<body>
+<h2>Hello, {{ user_name }}!</h2>
+<button onclick="startMonitor()">Start Monitoring</button>
+<button onclick="stopMonitor()">Stop Monitoring</button>
+</body>
+</html>

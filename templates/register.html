@@ -1,0 +1,31 @@
+{% extends "layout.html" %}
+{% block content %}
+  <h1>💙 EmotiBuddy</h1>
+  <h2>Create Account</h2>
+  <p class="subtitle">We’re glad you’re joining our caring circle!</p>
+
+  <form action="{{ url_for('register') }}" method="POST">
+    <div class="input-group">
+      <label for="name">Full Name</label>
+      <input type="text" id="name" name="name" placeholder="Enter your name" value="{{ form.name if form else '' }}" required>
+    </div>
+
+    <div class="input-group">
+      <label for="email">Email</label>
+      <input type="email" id="email" name="email" placeholder="Enter your email" value="{{ form.email if form else '' }}" required>
+    </div>
+
+    <div class="input-group">
+      <label for="password">Password</label>
+      <input type="password" id="password" name="password" placeholder="Create a password" required>
+    </div>
+
+    <div class="input-group">
+      <label for="age">Age</label>
+      <input type="number" id="age" name="age" min="50" placeholder="Enter your age" value="{{ form.age if form else '' }}" required>
+    </div>
+
+    <button type="submit" class="btn">Register</button>
+    <p class="switch-text">Already have an account? <a href="{{ url_for('login') }}">Login here</a></p>
+  </form>
+{% endblock %}

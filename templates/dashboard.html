@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>EmotiBuddy Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #f3f4f6, #dbeafe);
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            width: 80%;
+            max-width: 800px;
+            margin: 60px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            color: #2563eb;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        h2 {
+            color: #1e3a8a;
+            margin-top: 40px;
+        }
+
+        .flashes {
+            list-style: none;
+            padding: 0;
+        }
+
+        .flashes li {
+            padding: 10px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            text-align: center;
+            font-weight: 500;
+        }
+
+        .success {
+            background-color: #bbf7d0;
+            color: #065f46;
+        }
+
+        .error {
+            background-color: #fecaca;
+            color: #7f1d1d;
+        }
+
+        .info {
+            background-color: #bfdbfe;
+            color: #1e3a8a;
+        }
+
+        .monitor-controls, .logout {
+            text-align: center;
+            margin-top: 25px;
+        }
+
+        button {
+            background-color: #2563eb;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            font-size: 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+            margin: 5px;
+        }
+
+        button:hover {
+            background-color: #1e40af;
+        }
+
+        .alert-live {
+            background-color: red;
+            color: white;
+            padding: 10px;
+            font-weight: bold;
+            text-align: center;
+            display: none; /* hidden by default */
+            margin-bottom: 15px;
+            border-radius: 5px;
+        }
+
+        footer {
+            margin-top: 40px;
+            text-align: center;
+            font-size: 14px;
+            color: #6b7280;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Welcome, {{ user.name }}</h1>
+
+        <!-- Live Alert Display -->
+        <div id="liveAlert" class="alert-live"></div>
+
+        <!-- Flash Messages -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+          {% if messages %}
+            <ul class="flashes">
+              {% for category, message in messages %}
+                <li class="{{ category }}">{{ message }}</li>
+              {% endfor %}
+            </ul>
+          {% endif %}
+        {% endwith %}
+
+        <!-- Face Monitoring Section -->
+        <div class="monitor-controls">
+            <h2>Face Monitoring</h2>
+            <a href="{{ url_for('start_monitor_route') }}">
+                <button type="button">Start Monitoring</button>
+            </a>
+            <a href="{{ url_for('stop_monitor_route') }}">
+                <button type="button">Stop Monitoring</button>
+            </a>
+        </div>
+
+        <!-- Logout Section -->
+        <div class="logout">
+            <a href="{{ url_for('logout') }}">
+                <button type="button">Logout</button>
+            </a>
+        </div>
+
+        <footer>
+            <p>© 2025 EmotiBuddy — Emotional Support for Elderly People ❤️</p>
+        </footer>
+    </div>
+
+    <script>
+        // Poll live alerts every second
+        setInterval(() => {
+            fetch('/live_alert')
+                .then(response => response.json())
+                .then(data => {
+                    const alertDiv = document.getElementById('liveAlert');
+                    if (data.alert) {
+                        alertDiv.textContent = data.alert;
+                        alertDiv.style.display = 'block';
+                    } else {
+                        alertDiv.style.display = 'none';
+                    }
+                })
+                .catch(err => console.error('Error fetching live alert:', err));
+        }, 1000);
+    </script>
+</body>
+</html>
